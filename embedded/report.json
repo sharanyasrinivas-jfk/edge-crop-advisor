@@ -1,0 +1,139 @@
+{
+  "n_samples": 2200,
+  "scenarios": {
+    "clean": {
+      "accuracy_python": 0.9795454545454545,
+      "accuracy_c_float32": 0.9795454545454545,
+      "accuracy_c_fixed": 0.9795454545454545,
+      "accuracy_c_fixed_integer_input": 0.9795454545454545,
+      "agree_integer_vs_float_input": 1.0,
+      "agree_float32_vs_python": 1.0,
+      "agree_fixed_vs_float32": 1.0,
+      "max_abs_conf_diff_float32": 1.5662514195602384e-06,
+      "mean_abs_conf_diff_fixed": 0.0012862990642755682,
+      "max_abs_conf_diff_fixed": 0.017115638671875044
+    },
+    "noise 0.25": {
+      "accuracy_python": 0.9336363636363636,
+      "accuracy_c_float32": 0.9336363636363636,
+      "accuracy_c_fixed": 0.9340909090909091,
+      "accuracy_c_fixed_integer_input": 0.9340909090909091,
+      "agree_integer_vs_float_input": 1.0,
+      "agree_float32_vs_python": 1.0,
+      "agree_fixed_vs_float32": 0.9995454545454545,
+      "max_abs_conf_diff_float32": 1.6715926418608973e-06,
+      "mean_abs_conf_diff_fixed": 0.001952046550958807,
+      "max_abs_conf_diff_fixed": 0.028467281249999976
+    },
+    "noise 0.5": {
+      "accuracy_python": 0.7559090909090909,
+      "accuracy_c_float32": 0.7559090909090909,
+      "accuracy_c_fixed": 0.7563636363636363,
+      "accuracy_c_fixed_integer_input": 0.7572727272727273,
+      "agree_integer_vs_float_input": 0.9990909090909091,
+      "agree_float32_vs_python": 1.0,
+      "agree_fixed_vs_float32": 0.9990909090909091,
+      "max_abs_conf_diff_float32": 1.6632899070279095e-06,
+      "mean_abs_conf_diff_fixed": 0.0029109043581321023,
+      "max_abs_conf_diff_fixed": 0.04163010351562502
+    },
+    "2 inputs missing": {
+      "accuracy_python": 0.9236363636363636,
+      "accuracy_c_float32": 0.9236363636363636,
+      "accuracy_c_fixed": 0.9240909090909091,
+      "accuracy_c_fixed_integer_input": 0.9240909090909091,
+      "agree_integer_vs_float_input": 0.9990909090909091,
+      "agree_float32_vs_python": 1.0,
+      "agree_fixed_vs_float32": 0.9995454545454545,
+      "max_abs_conf_diff_float32": 1.246455455850004e-06,
+      "mean_abs_conf_diff_fixed": 0.00321552258700284,
+      "max_abs_conf_diff_fixed": 0.02511812109375
+    },
+    "noise 0.25 + 2 missing": {
+      "accuracy_python": 0.8136363636363636,
+      "accuracy_c_float32": 0.8136363636363636,
+      "accuracy_c_fixed": 0.8136363636363636,
+      "accuracy_c_fixed_integer_input": 0.8140909090909091,
+      "agree_integer_vs_float_input": 0.9995454545454545,
+      "agree_float32_vs_python": 1.0,
+      "agree_fixed_vs_float32": 0.9990909090909091,
+      "max_abs_conf_diff_float32": 1.4349268805391446e-06,
+      "mean_abs_conf_diff_fixed": 0.003955774294211647,
+      "max_abs_conf_diff_fixed": 0.027329289062499984
+    }
+  },
+  "operations_per_inference": {
+    "class_feature_terms": 154,
+    "multiplies_float32": 308,
+    "multiplies_fixed_point": 308,
+    "note": "cycles not measured (no hardware / simulator in this environment)"
+  },
+  "footprint": {
+    "cortex-m4f": {
+      "float32": {
+        "flash_bytes": 2120,
+        "ram_static_bytes": 0,
+        "undefined_symbols": [
+          "expf"
+        ]
+      },
+      "fixed-point (float input)": {
+        "flash_bytes": 1856,
+        "ram_static_bytes": 0,
+        "undefined_symbols": []
+      },
+      "fixed-point (integer only)": {
+        "flash_bytes": 1632,
+        "ram_static_bytes": 0,
+        "undefined_symbols": []
+      },
+      "integer only + class names": {
+        "flash_bytes": 1899,
+        "ram_static_bytes": 0,
+        "undefined_symbols": []
+      }
+    },
+    "cortex-m0plus": {
+      "float32": {
+        "flash_bytes": 2108,
+        "ram_static_bytes": 0,
+        "undefined_symbols": [
+          "__aeabi_fadd",
+          "__aeabi_fcmpgt",
+          "__aeabi_fdiv",
+          "__aeabi_fmul",
+          "__aeabi_fsub",
+          "expf"
+        ]
+      },
+      "fixed-point (float input)": {
+        "flash_bytes": 1816,
+        "ram_static_bytes": 0,
+        "undefined_symbols": [
+          "__aeabi_f2iz",
+          "__aeabi_fadd",
+          "__aeabi_fcmpge",
+          "__aeabi_fcmpgt",
+          "__aeabi_fcmplt",
+          "__aeabi_fmul",
+          "__aeabi_fsub",
+          "__aeabi_uidiv"
+        ]
+      },
+      "fixed-point (integer only)": {
+        "flash_bytes": 1612,
+        "ram_static_bytes": 0,
+        "undefined_symbols": [
+          "__aeabi_uidiv"
+        ]
+      },
+      "integer only + class names": {
+        "flash_bytes": 1879,
+        "ram_static_bytes": 0,
+        "undefined_symbols": [
+          "__aeabi_uidiv"
+        ]
+      }
+    }
+  }
+}

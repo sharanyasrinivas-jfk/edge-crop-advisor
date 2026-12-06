@@ -1,0 +1,684 @@
+{
+  "best_model": "Gaussian NB + noise-aug",
+  "rf_best_params": {
+    "n_estimators": 200,
+    "min_samples_leaf": 1,
+    "max_features": "log2",
+    "max_depth": null
+  },
+  "aug_levels": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "cv": {
+    "Decision Tree": {
+      "accuracy": 0.9852272727272728,
+      "std": 0.006818181818181797,
+      "noisy_accuracy": 0.5605113636363637,
+      "log_loss": 0.53246306143014,
+      "score": 0.7728693181818183
+    },
+    "KNN": {
+      "accuracy": 0.9454545454545455,
+      "std": 0.010383901637782413,
+      "noisy_accuracy": 0.8314393939393939,
+      "log_loss": 0.19774658870648246,
+      "score": 0.8884469696969697
+    },
+    "SVM (RBF)": {
+      "accuracy": 0.9789772727272726,
+      "std": 0.010258789821174896,
+      "noisy_accuracy": 0.8290719696969695,
+      "log_loss": 0.22847490768393222,
+      "score": 0.904024621212121
+    },
+    "Gaussian NB": {
+      "accuracy": 0.9948863636363636,
+      "std": 0.004175266607016787,
+      "noisy_accuracy": 0.653219696969697,
+      "log_loss": 0.015756003042594408,
+      "score": 0.8240530303030302
+    },
+    "Random Forest": {
+      "accuracy": 0.9920454545454547,
+      "std": 0.005508727110700393,
+      "noisy_accuracy": 0.6764204545454546,
+      "log_loss": 0.08518415969854107,
+      "score": 0.8342329545454547
+    },
+    "Hist Gradient Boosting": {
+      "accuracy": 0.9920454545454545,
+      "std": 0.004175266607016763,
+      "noisy_accuracy": 0.584469696969697,
+      "log_loss": 0.0465704402294828,
+      "score": 0.7882575757575757
+    },
+    "MLP (neural net)": {
+      "accuracy": 0.9829545454545455,
+      "std": 0.0031120599858248145,
+      "noisy_accuracy": 0.774526515151515,
+      "log_loss": 0.04713644969045086,
+      "score": 0.8787405303030302
+    },
+    "Random Forest (tuned)": {
+      "accuracy": 0.9943181818181819,
+      "std": 0.004753750150761795,
+      "noisy_accuracy": 0.6821969696969699,
+      "log_loss": 0.060571580641333986,
+      "score": 0.8382575757575759
+    },
+    "Gaussian NB + noise-aug": {
+      "accuracy": 0.9784090909090908,
+      "std": 0.008911583603044372,
+      "noisy_accuracy": 0.8363636363636363,
+      "log_loss": 0.07626310144009778,
+      "score": 0.9073863636363635
+    },
+    "KNN + noise-aug": {
+      "accuracy": 0.9670454545454545,
+      "std": 0.008154943235458723,
+      "noisy_accuracy": 0.8311553030303029,
+      "log_loss": 0.18998225551395115,
+      "score": 0.8991003787878787
+    },
+    "Random Forest + noise-aug": {
+      "accuracy": 0.9869318181818182,
+      "std": 0.01116300153658437,
+      "noisy_accuracy": 0.8175189393939395,
+      "log_loss": 0.07538779449275122,
+      "score": 0.9022253787878789
+    },
+    "Hist GB + noise-aug": {
+      "accuracy": 0.9818181818181817,
+      "std": 0.0063778250910919475,
+      "noisy_accuracy": 0.8142045454545455,
+      "log_loss": 0.06390718032400523,
+      "score": 0.8980113636363636
+    },
+    "MLP + noise-aug": {
+      "accuracy": 0.9738636363636364,
+      "std": 0.004887684810819668,
+      "noisy_accuracy": 0.8059659090909091,
+      "log_loss": 0.07262800616094496,
+      "score": 0.8899147727272727
+    }
+  },
+  "test": {
+    "accuracy": 0.9727272727272728,
+    "top3_accuracy": 1.0,
+    "macro_f1": 0.9725266660813127,
+    "log_loss": 0.07974600488656072,
+    "brier": 0.03724172203351952
+  },
+  "robustness": {
+    "noise_levels": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "accuracy": {
+      "Decision Tree": [
+        0.9795454545454545,
+        0.9131818181818181,
+        0.6986363636363636,
+        0.445,
+        0.2990909090909091,
+        0.2290909090909091
+      ],
+      "KNN": [
+        0.9704545454545455,
+        0.9554545454545454,
+        0.915909090909091,
+        0.7659090909090909,
+        0.5890909090909091,
+        0.4463636363636364
+      ],
+      "Gaussian NB": [
+        0.9954545454545455,
+        0.9822727272727272,
+        0.8059090909090909,
+        0.4981818181818182,
+        0.3390909090909091,
+        0.25136363636363634
+      ],
+      "Random Forest (tuned)": [
+        0.9954545454545455,
+        0.9727272727272727,
+        0.8031818181818181,
+        0.55,
+        0.38409090909090915,
+        0.2972727272727273
+      ],
+      "Random Forest + noise-aug": [
+        0.9931818181818182,
+        0.9863636363636363,
+        0.925,
+        0.7209090909090909,
+        0.5377272727272727,
+        0.4004545454545454
+      ],
+      "Gaussian NB + noise-aug": [
+        0.9727272727272729,
+        0.9727272727272729,
+        0.9368181818181819,
+        0.7445454545454546,
+        0.5427272727272727,
+        0.3986363636363636
+      ]
+    }
+  },
+  "importances": {
+    "N": {
+      "mean": 0.27931818181818185,
+      "std": 0.019350240778393913
+    },
+    "P": {
+      "mean": 0.1986363636363637,
+      "std": 0.012864519725531732
+    },
+    "K": {
+      "mean": 0.18840909090909091,
+      "std": 0.007568557184248493
+    },
+    "temperature": {
+      "mean": 0.14272727272727276,
+      "std": 0.012727272727272731
+    },
+    "humidity": {
+      "mean": 0.37363636363636366,
+      "std": 0.02512777265651863
+    },
+    "ph": {
+      "mean": 0.05772727272727278,
+      "std": 0.008393720596645173
+    },
+    "rainfall": {
+      "mean": 0.33090909090909093,
+      "std": 0.01655194677821193
+    }
+  },
+  "conformal": {
+    "alpha": 0.1,
+    "tiers": {
+      "precise": 0.0,
+      "field": 0.25,
+      "rough": 0.5
+    },
+    "eval": {
+      "precise": {
+        "calibrated_noise": 0.0,
+        "q": 0.17043993479837938,
+        "tested_on": {
+          "precise": {
+            "coverage": 0.9727272727272729,
+            "mean_set_size": 1.0
+          },
+          "field": {
+            "coverage": 0.9368181818181819,
+            "mean_set_size": 1.0
+          },
+          "rough": {
+            "coverage": 0.7445454545454546,
+            "mean_set_size": 1.0
+          }
+        },
+        "by_missing": {
+          "0": {
+            "q": 0.17043993479837938,
+            "coverage": 0.9727272727272729,
+            "mean_set_size": 1.0
+          },
+          "1": {
+            "q": 0.3366180262894233,
+            "coverage": 0.959090909090909,
+            "mean_set_size": 1.0
+          },
+          "2": {
+            "q": 0.5405446338294557,
+            "coverage": 0.9213636363636365,
+            "mean_set_size": 1.0086363636363636
+          },
+          "3": {
+            "q": 0.7158126881603886,
+            "coverage": 0.9104545454545455,
+            "mean_set_size": 1.215909090909091
+          }
+        }
+      },
+      "field": {
+        "calibrated_noise": 0.25,
+        "q": 0.3773981475865369,
+        "tested_on": {
+          "precise": {
+            "coverage": 0.9727272727272729,
+            "mean_set_size": 1.0
+          },
+          "field": {
+            "coverage": 0.9368181818181819,
+            "mean_set_size": 1.0
+          },
+          "rough": {
+            "coverage": 0.7445454545454546,
+            "mean_set_size": 1.0
+          }
+        },
+        "by_missing": {
+          "0": {
+            "q": 0.3773981475865369,
+            "coverage": 0.9368181818181819,
+            "mean_set_size": 1.0
+          },
+          "1": {
+            "q": 0.5653295135541383,
+            "coverage": 0.9077272727272728,
+            "mean_set_size": 1.028181818181818
+          },
+          "2": {
+            "q": 0.7430696714613383,
+            "coverage": 0.9113636363636364,
+            "mean_set_size": 1.231818181818182
+          },
+          "3": {
+            "q": 0.8495061941353017,
+            "coverage": 0.9168181818181818,
+            "mean_set_size": 1.7322727272727274
+          }
+        }
+      },
+      "rough": {
+        "calibrated_noise": 0.5,
+        "q": 0.9517157480870857,
+        "tested_on": {
+          "precise": {
+            "coverage": 1.0,
+            "mean_set_size": 1.3045454545454545
+          },
+          "field": {
+            "coverage": 0.9968181818181818,
+            "mean_set_size": 1.4213636363636364
+          },
+          "rough": {
+            "coverage": 0.9027272727272727,
+            "mean_set_size": 1.6186363636363637
+          }
+        },
+        "by_missing": {
+          "0": {
+            "q": 0.9517157480870857,
+            "coverage": 0.9027272727272727,
+            "mean_set_size": 1.6186363636363637
+          },
+          "1": {
+            "q": 0.970167552974618,
+            "coverage": 0.8977272727272727,
+            "mean_set_size": 2.0472727272727274
+          },
+          "2": {
+            "q": 0.9781504570374385,
+            "coverage": 0.8968181818181818,
+            "mean_set_size": 2.6599999999999997
+          },
+          "3": {
+            "q": 0.9877057020992104,
+            "coverage": 0.9081818181818182,
+            "mean_set_size": 3.831363636363636
+          }
+        }
+      }
+    }
+  },
+  "calibration": {
+    "clean test": {
+      "ece": 0.0357280788611443
+    },
+    "noisy test (0.25)": {
+      "ece": 0.019348679932955255
+    }
+  },
+  "scenario_robustness": {
+    "Gaussian NB": {
+      "independent noise 0.25": 0.8090909090909092,
+      "correlated noise 0.25 (rho=0.5)": 0.8218181818181819,
+      "systematic bias 0.25": 0.7986363636363636,
+      "systematic bias 0.5": 0.3786363636363636
+    },
+    "Random Forest (tuned)": {
+      "independent noise 0.25": 0.8118181818181818,
+      "correlated noise 0.25 (rho=0.5)": 0.8063636363636363,
+      "systematic bias 0.25": 0.7427272727272728,
+      "systematic bias 0.5": 0.38727272727272727
+    },
+    "Random Forest + noise-aug": {
+      "independent noise 0.25": 0.9245454545454546,
+      "correlated noise 0.25 (rho=0.5)": 0.9213636363636365,
+      "systematic bias 0.25": 0.9272727272727274,
+      "systematic bias 0.5": 0.6527272727272727
+    },
+    "Gaussian NB + noise-aug": {
+      "independent noise 0.25": 0.9290909090909091,
+      "correlated noise 0.25 (rho=0.5)": 0.9290909090909091,
+      "systematic bias 0.25": 0.940909090909091,
+      "systematic bias 0.5": 0.7395454545454545
+    }
+  },
+  "subset_accuracy": {
+    "1": [
+      {
+        "features": [
+          "rainfall"
+        ],
+        "accuracy": 0.3454545454545455
+      },
+      {
+        "features": [
+          "humidity"
+        ],
+        "accuracy": 0.3306818181818182
+      },
+      {
+        "features": [
+          "K"
+        ],
+        "accuracy": 0.29829545454545453
+      }
+    ],
+    "2": [
+      {
+        "features": [
+          "humidity",
+          "rainfall"
+        ],
+        "accuracy": 0.6659090909090909
+      },
+      {
+        "features": [
+          "P",
+          "rainfall"
+        ],
+        "accuracy": 0.6539772727272728
+      },
+      {
+        "features": [
+          "K",
+          "humidity"
+        ],
+        "accuracy": 0.6528409090909091
+      }
+    ],
+    "3": [
+      {
+        "features": [
+          "P",
+          "humidity",
+          "rainfall"
+        ],
+        "accuracy": 0.8840909090909091
+      },
+      {
+        "features": [
+          "K",
+          "humidity",
+          "rainfall"
+        ],
+        "accuracy": 0.8676136363636363
+      },
+      {
+        "features": [
+          "temperature",
+          "humidity",
+          "rainfall"
+        ],
+        "accuracy": 0.8227272727272729
+      }
+    ],
+    "4": [
+      {
+        "features": [
+          "P",
+          "K",
+          "humidity",
+          "rainfall"
+        ],
+        "accuracy": 0.9426136363636364
+      },
+      {
+        "features": [
+          "N",
+          "K",
+          "humidity",
+          "rainfall"
+        ],
+        "accuracy": 0.93125
+      },
+      {
+        "features": [
+          "P",
+          "temperature",
+          "humidity",
+          "rainfall"
+        ],
+        "accuracy": 0.9238636363636363
+      }
+    ],
+    "5": [
+      {
+        "features": [
+          "N",
+          "P",
+          "K",
+          "humidity",
+          "rainfall"
+        ],
+        "accuracy": 0.9625
+      },
+      {
+        "features": [
+          "N",
+          "K",
+          "humidity",
+          "ph",
+          "rainfall"
+        ],
+        "accuracy": 0.959659090909091
+      },
+      {
+        "features": [
+          "P",
+          "K",
+          "temperature",
+          "humidity",
+          "rainfall"
+        ],
+        "accuracy": 0.959659090909091
+      }
+    ],
+    "6": [
+      {
+        "features": [
+          "N",
+          "P",
+          "K",
+          "humidity",
+          "ph",
+          "rainfall"
+        ],
+        "accuracy": 0.9767045454545455
+      },
+      {
+        "features": [
+          "N",
+          "P",
+          "K",
+          "temperature",
+          "humidity",
+          "rainfall"
+        ],
+        "accuracy": 0.9755681818181818
+      },
+      {
+        "features": [
+          "P",
+          "K",
+          "temperature",
+          "humidity",
+          "ph",
+          "rainfall"
+        ],
+        "accuracy": 0.9676136363636363
+      }
+    ],
+    "7": [
+      {
+        "features": [
+          "N",
+          "P",
+          "K",
+          "temperature",
+          "humidity",
+          "ph",
+          "rainfall"
+        ],
+        "accuracy": 0.9784090909090908
+      }
+    ]
+  },
+  "n_samples": 2200,
+  "per_class": {
+    "apple": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "banana": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "blackgram": {
+      "precision": 0.9090909090909091,
+      "recall": 1.0,
+      "f1-score": 0.9523809523809523,
+      "support": 20.0
+    },
+    "chickpea": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "coconut": {
+      "precision": 0.9523809523809523,
+      "recall": 1.0,
+      "f1-score": 0.975609756097561,
+      "support": 20.0
+    },
+    "coffee": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "cotton": {
+      "precision": 0.9090909090909091,
+      "recall": 1.0,
+      "f1-score": 0.9523809523809523,
+      "support": 20.0
+    },
+    "grapes": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "jute": {
+      "precision": 0.8695652173913043,
+      "recall": 1.0,
+      "f1-score": 0.9302325581395349,
+      "support": 20.0
+    },
+    "kidneybeans": {
+      "precision": 0.9523809523809523,
+      "recall": 1.0,
+      "f1-score": 0.975609756097561,
+      "support": 20.0
+    },
+    "lentil": {
+      "precision": 1.0,
+      "recall": 0.85,
+      "f1-score": 0.918918918918919,
+      "support": 20.0
+    },
+    "maize": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1-score": 0.9473684210526315,
+      "support": 20.0
+    },
+    "mango": {
+      "precision": 0.9523809523809523,
+      "recall": 1.0,
+      "f1-score": 0.975609756097561,
+      "support": 20.0
+    },
+    "mothbeans": {
+      "precision": 0.9047619047619048,
+      "recall": 0.95,
+      "f1-score": 0.926829268292683,
+      "support": 20.0
+    },
+    "mungbean": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "muskmelon": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "orange": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1-score": 0.9743589743589743,
+      "support": 20.0
+    },
+    "papaya": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "pigeonpeas": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1-score": 0.9473684210526315,
+      "support": 20.0
+    },
+    "pomegranate": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "rice": {
+      "precision": 1.0,
+      "recall": 0.85,
+      "f1-score": 0.918918918918919,
+      "support": 20.0
+    },
+    "watermelon": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    }
+  }
+}

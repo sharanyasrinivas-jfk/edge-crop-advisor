@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crop Advisor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>🌱 Crop Advisor</h1>
+      <p>Enter your soil and climate conditions to get a machine-learning crop recommendation.
+        Have many readings? <a href="{{ url_for('batch_page') }}">Upload a CSV</a>.</p>
+    </header>
+
+    {% if errors %}
+    <div class="alert error" role="alert">
+      <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    {% if result %}
+    <section class="result" aria-live="polite">
+      <p class="label">Recommended crop</p>
+      <h2>{{ result.recommendation }}</h2>
+      <ol class="bars">
+        {% for t in result.top %}
+        <li>
+          <span class="name">{{ t.crop }}</span>
+          <span class="bar"><span style="width: {{ (t.confidence * 100) | round(1) }}%"></span></span>
+          <span class="pct">{{ (t.confidence * 100) | round(1) }}%</span>
+        </li>
+        {% endfor %}
+      </ol>
+      <p class="plausible">
+        <span class="hint">Plausible crops (~{{ (result.target_coverage * 100) | round | int }}% coverage, {{ result.sensor_quality }} sensors):</span>
+        {% for c in result.plausible_crops %}<span class="chip">{{ c.crop }}</span>{% endfor %}
+      </p>
+      {% for w in result.warnings %}<p class="alert warn">{{ w }}</p>{% endfor %}
+
+      <h3>Why {{ result.recommendation }}?</h3>
+      <p class="hint">Impact = how much each input raised the confidence in this crop.
+        Inputs that overlap in information can each show a small impact. Ideal = the typical range for {{ result.recommendation }} in the training data.</p>
+      <table class="why">
+        <thead><tr><th>Input</th><th>Yours</th><th>Ideal</th><th>Fit</th><th>Impact</th></tr></thead>
+        <tbody>
+        {% for e in result.explanation %}
+          <tr>
+            <td>{{ e.label }}</td>
+            <td>{{ (e.value | round(1)) if e.value is not none else '—' }}</td>
+            <td>{{ e.ideal_low }} – {{ e.ideal_high }}</td>
+            <td><span class="pill {{ e.status }}">{{ {'ok':'within','low':'too low','high':'too high','missing':'not provided'}[e.status] }}</span></td>
+            {% set pts = (e.contribution * 100) | round | int %}
+            <td class="num {{ 'pos' if pts > 0 else 'neg' if pts < 0 else '' }}">{{ ('%+d%%' | format(pts)) if pts != 0 else '0%' }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+
+      {% if result.target %}
+      {% set t = result.target %}
+      <h3>Growing {{ t.crop }} instead?</h3>
+      <p class="hint">Model confidence for {{ t.crop }} right now: <strong>{{ (t.probability * 100) | round(1) }}%</strong>.
+        {% if t.steps %}If you could bring the soil inputs (N, P, K, pH) into {{ t.crop }}'s typical range,
+        confidence would be about <strong>{{ (t.probability_after_soil_changes * 100) | round(1) }}%</strong>.{% endif %}</p>
+      {% if t.not_measured %}<p class="hint">Not measured, so not assessed: {{ t.not_measured | join(', ') }}.</p>{% endif %}
+      {% if t.steps %}
+      <ul class="plan">
+        {% for s in t.steps %}
+        <li class="{{ 'soil' if s.adjustable else 'climate' }}">
+          <strong>{{ s.action | capitalize }} {{ s.label }}</strong> by about {{ s.amount }}
+          to reach {{ s.target_range[0] }} – {{ s.target_range[1] }}
+          <span class="pill {{ 'ok' if s.adjustable else 'high' }}">{{ 'adjustable' if s.adjustable else 'climate' }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% if t.climate_blockers %}
+      <p class="alert warn">{{ t.climate_blockers | join(', ') }} can't be changed by soil amendment, so {{ t.crop }} may not suit this location.</p>
+      {% endif %}
+      {% else %}
+      <p class="hint">All your inputs are already within {{ t.crop }}'s typical range.</p>
+      {% endif %}
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('predict') }}">
+      <div class="grid">
+        {% for name, (feat, label, unit, lo, hi) in fields.items() %}
+        <label for="{{ name }}">
+          <span>{{ label }}{% if unit %} <small>({{ unit }})</small>{% endif %}</span>
+          <input type="number" id="{{ name }}" name="{{ name }}" step="any"
+                 min="{{ lo }}" max="{{ hi }}"
+                 value="{{ form.get(name, '') }}" placeholder="{{ lo }} – {{ hi }}">
+        </label>
+        {% endfor %}
+        <label for="sensor_quality">
+          <span>Sensor quality</span>
+          <select id="sensor_quality" name="sensor_quality">
+            {% for key, text in sensors.items() %}
+            <option value="{{ key }}" {{ 'selected' if form.get('sensor_quality', 'field') == key }}>{{ text }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label for="target_crop">
+          <span>Want a specific crop? <small>(optional)</small></span>
+          <select id="target_crop" name="target_crop">
+            <option value="">Best match (auto)</option>
+            {% for c in crops %}
+            <option value="{{ c }}" {{ 'selected' if form.get('target_crop') == c }}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <p class="hint">Leave a box blank if you haven't measured it (at least {{ min_inputs }} of 7 are needed).
+        The model handles missing inputs properly and widens the list of plausible crops to match.</p>
+      <button type="submit">Recommend crop</button>
+    </form>
+
+    <details class="about">
+      <summary>About the model</summary>
+      <p>13 candidate models, including a neural network, were compared with 5-fold CV on clean <em>and</em> noise-corrupted data.
+        Models trained on noisy copies of the data are far more tolerant of imprecise sensor readings,
+        at a small cost in clean accuracy. Inputs are checked against the training range and an
+        Isolation Forest flags unusual combinations. The set of plausible crops is a conformal prediction set, calibrated separately for each sensor-quality level.</p>
+      {% if measurement_tips %}
+      <p><strong>Which inputs are worth measuring?</strong> Best cross-validated accuracy for a given number of inputs:</p>
+      <ul>
+        {% for tip in measurement_tips %}
+        <li>{{ tip.n }} inputs: {{ tip.features | join(', ') }} ({{ (tip.accuracy * 100) | round | int }}% accuracy)</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <div class="plots">
+        <figure><img src="{{ url_for('static', filename='tradeoff.png') }}" alt="Clean versus noisy accuracy" loading="lazy"><figcaption>Clean vs noisy accuracy trade-off</figcaption></figure>
+        <figure><img src="{{ url_for('static', filename='robustness.png') }}" alt="Robustness to noise" loading="lazy"><figcaption>Accuracy as input noise grows</figcaption></figure>
+        <figure><img src="{{ url_for('static', filename='calibration.png') }}" alt="Reliability diagram" loading="lazy"><figcaption>Are confidence scores honest?</figcaption></figure>
+        <figure><img src="{{ url_for('static', filename='feature_importance.png') }}" alt="Feature importance" loading="lazy"><figcaption>Which inputs matter most</figcaption></figure>
+      </div>
+    </details>
+
+    <footer>
+      Model trained on the Kaggle Crop Recommendation dataset (22 crops).
+      Recommendations are a guide, not agronomic advice.
+    </footer>
+  </main>
+</body>
+</html>
