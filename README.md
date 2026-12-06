@@ -178,7 +178,7 @@ Columns: `nitrogen` (or `N`), `phosphorus` (`P`), `potassium` (`K`), `temperatur
 docker build -t crop-advisor . && docker run -p 8000:8000 crop-advisor
 ```
 
-## Interview talking points
+##  KEY points
 - **Main insight:** 99% on a clean benchmark hid a real problem. I measured degradation under input noise, fixed it with noise-augmented training, and showed the clean-vs-noisy trade-off.
 - **Why is selection fair?** The objective (equal-weight clean and noisy CV accuracy) was fixed before looking at the test set, which was used once for final reporting.
 - **Why augment inside `fit`?** Wrapping augmentation in an estimator keeps cross-validation honest: validation folds are never augmented, so there is no leakage.
